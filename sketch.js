@@ -11,12 +11,14 @@ let state = "ready";
 let pads;
 let player;
 let playerImages;
+let cloudImg;
 
 const CAMERA_LINE = 260;
 
 window.preload = function () {
     backgroundImg = loadImage("assets/background.png");
     loseImg = loadImage("assets/stawbergy.png");
+    cloudImg = loadImage("assets/cloud.png");
 
     playerImages = {
         standing: loadImage("assets/standing.png"),
@@ -134,7 +136,7 @@ function fillAbove() {
         let chance = random();
 
         if (chance < 0.2) {
-            top = new BreakingPlatform(x, y, 88);
+            top = new BreakingPlatform(x, y, 88, cloudImg);
         } 
         else if (chance < 0.4) {
             top = new MovingPlatform(x, y, 88);
